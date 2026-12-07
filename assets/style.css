@@ -73,9 +73,9 @@ p{margin:0 0 1em}
 .slide-cap .wrap{padding:0}
 .slide-cap h1,.slide-cap h2{color:#F3EAD0;max-width:620px;margin-bottom:.3em}
 .slide-cap p{color:#EFE6CB;max-width:540px;margin-bottom:14px}
-.hero-arrow{position:absolute;top:38%;width:44px;height:44px;border:0;border-radius:50%;background:rgba(11,11,11,.72);cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:5}
+.hero-arrow{position:absolute;top:12px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(11,11,11,.72);cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:5}
 .hero-arrow span{display:flex;width:34px;height:34px;border-radius:50%;align-items:center;justify-content:center;color:#F3EAD0;font-size:1.25rem;line-height:1}
-.hero-arrow.prev{left:8px}.hero-arrow.next{right:8px}
+.hero-arrow.prev{right:64px}.hero-arrow.next{right:12px}
 .hero-dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:2px;z-index:5}
 .hero-dots button{width:44px;height:44px;background:none;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .hero-dots i{display:block;width:22px;height:5px;background:#8d8266;border-radius:2px}

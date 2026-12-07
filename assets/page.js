@@ -35,7 +35,7 @@ if(page==='shop'||page==='category'){
  var isCat=page==='category';
  var slug=isCat?(qs.get('cat')||'rework-jackets'):null;
  var q=(qs.get('q')||'').toLowerCase();
- var view='rows';
+ var view=(page==='shop'&&window.innerWidth<768)?'grid':'rows';
  if(isCat){var c=null;DEFAULT_CATEGORIES.forEach(function(x){if(x.slug===slug)c=x;});
   if(c){document.title=c.name+' - NJ Rework Jacket';$('catTitle').textContent=c.name;$('catDesc').textContent=c.description;$('catBanner').src=c.banner;$('catBanner').alt=c.name;
    var bc=$('crumbCat');if(bc)bc.textContent=c.name;}}
@@ -55,7 +55,7 @@ if(page==='shop'||page==='category'){
   if(view==='rows'){rows.style.display='';grid.style.display='none';rows.innerHTML=list.length?list.map(D.rowHTML).join(''):'<div class="empty"><h3>No jackets found</h3><p class="muted">No jackets match these filters. Clear a filter or browse the full catalogue.</p><a class="btn" href="shop.html">Browse All Jackets</a></div>';}
   else{grid.style.display='';rows.style.display='none';D.gridInto(grid,list);}}
  ['fcat','fmat','fsize','fprice','fsort','fq'].forEach(function(id){var el=$(id);if(el)el.addEventListener('input',render);});
- var vt=$('viewToggle');if(vt)vt.addEventListener('click',function(e){var b=e.target.closest('[data-view]');if(!b)return;view=b.getAttribute('data-view');vt.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});render();});
+ var vt=$('viewToggle');if(vt){vt.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-view')===view?'true':'false');});vt.addEventListener('click',function(e){var b=e.target.closest('[data-view]');if(!b)return;view=b.getAttribute('data-view');vt.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});render();});}
  render();
 }
 

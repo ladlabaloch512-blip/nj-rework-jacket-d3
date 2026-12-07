@@ -41,3 +41,27 @@ index (Home), shop, category, product, cart, checkout, confirmation (Thank You),
 ## Blockers / honest limits
 - A live browser render/screenshot test could NOT be run from this chat: the system Chromium refuses headless startup outside the browser tool ("Hatch WebGL domain policy is required"). Verification above is therefore static (syntax, ID/link/image cross-checks, HTTP 200, CSS value inspection), not screenshot-based. The Control Panel's screenshot stage should capture Design 3 at 375/768/1024/1440 before it is shown as final, the same as the other variants.
 - Admin is a local demo admin in the browser (localStorage), the same pattern as Design 1; round-trips work within one browser.
+
+## FIX REPORT - Panel Check Failures Fixed (post-panel fix round)
+
+This design FAILED the independent panel check (~/workspace/nj-rework-jacket/variants/PANEL-CHECK.md) on exactly two items. Both are fixed at the root; nothing else was changed. This section supersedes the two original claims it corrects (the hero arrow claim in the checklist above, and the Shop default-view claim in the Direction section). Verification was rendered, not static: local static server plus the Playwright-cache chrome-headless-shell over CDP, the same fallback the panel used, measuring live DOM bounding boxes at 360 / 375 / 390 / 768 / 1440.
+
+### FIX 1 - Hero arrows overlapped the headline (panel item: FAIL at 375, prev arrow also at 768)
+- Root cause: the prev/next arrows sat at top:38% of the slide, at the left and right edges, exactly where the bottom caption's headline block rises; the headline spanned the full slide width (left 16, right 359 at 375), so both arrow boxes intersected the headline box.
+- Fix (assets/style.css, .hero-arrow rules only): the arrows are no longer at the slide sides at mid height. They are now a pair of plain 44px circular dark buttons in the top-right corner of the slide (prev at right:64px, next at right:12px, both top:12px), sitting in the picture area above the caption block, which stays anchored to the bottom of the slide. No other hero CSS changed; headline size, caption and dots are untouched.
+- Rendered evidence, all 4 slides cycled and measured per slide (bounding-box intersection of each arrow against the active slide's headline box):
+  - 360px: overlap 0 px on both arrows, all 4 slides; vertical clearance between arrow bottom and headline top: 65 to 104px.
+  - 375px: overlap 0 px on both arrows, all 4 slides; clearance 96 to 104px. Capture inspected visually: arrows sit on the dark photo area at top right, the headline "Workwear Built for the Job" is fully clear below them.
+  - 390px: overlap 0 px on both arrows, all 4 slides; clearance 96 to 104px.
+  - 768px: overlap 0 px on both arrows, all 4 slides (prev arrow included, the one that still failed at 768 before); clearance 76 to 118px. Capture inspected visually: same clean layout.
+  - No horizontal overflow introduced at any tested width (scrollWidth minus innerWidth 0 at phone widths).
+
+### FIX 2 - Shop page was 1 product per row on mobile (panel item: FAIL at 375)
+- Root cause: the shop/category script initialised its view state to the quick-order list ("rows") at every width, so a phone opened Shop as one wide list row per product (panel measured 343px wide rows at 375).
+- Fix (assets/page.js, shop/category branch only): the initial view is now chosen from the viewport width at load: on the Shop page below 768px it defaults to "grid"; at 768px and above, and on the Category page, the previous default is unchanged. The toggle buttons' aria-pressed states are initialised from that same view value, so the control shows Grid selected on a phone. The List/Grid toggle itself is untouched: tapping List switches to the list, tapping Grid switches back, and no resize handler overrides a manual choice.
+- Rendered evidence:
+  - Shop at 375px: grid container is the visible one, list container hidden; first row holds 2 product cards at 166px wide (the same card width the panel passed on the conforming designs); toggle state reads Grid pressed, List not pressed. Capture inspected visually: product cards render in the 2-per-row grid.
+  - Shop at 390px: same result, 2 cards in the first row at 173px wide, Grid pressed.
+  - Shop at 1440px: unchanged, list view opens by default (rows visible, grid hidden, List pressed).
+  - Toggle round trip at 375px: tapping List renders all 24 trade rows and hides the grid; tapping Grid returns to the 2-per-row grid.
+  - Category page at 375px: unchanged, still opens in its list view (4 rows for Rework Jackets), as it was outside the panel item.
