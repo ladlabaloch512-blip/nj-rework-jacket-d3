@@ -25,10 +25,14 @@ if(page==='home'){
  /* Categories */
  $('catGrid').innerHTML=DEFAULT_CATEGORIES.map(function(c){var n=D.products().filter(function(p){return p.category===c.slug;}).length;
   return '<a class="cat-tile" href="category.html?cat='+c.slug+'"><img src="'+c.image+'" alt="'+D.esc(c.name)+'" loading="lazy"><span class="ct-in" style="display:block"><span class="ct-name">'+D.esc(c.name)+'</span><span class="ct-count" style="display:block">'+n+' styles, sizes S to XXL</span></span></a>';}).join('');
- /* Featured + products */
+ /* Featured + products: 6 featured (grid ends even at 2-up and 3-up), and
+    the Products section shows the next 8 jackets with no SKU repeated
+    from Featured (D3-UX-09) */
  var ps=D.products();
- D.gridInto($('featuredGrid'),ps.filter(function(p){return p.isFeatured;}));
- D.gridInto($('allGrid'),ps.slice(0,8));
+ var featured=ps.filter(function(p){return p.isFeatured;}).slice(0,6);
+ var shown={};featured.forEach(function(p){shown[p.id]=1;});
+ D.gridInto($('featuredGrid'),featured);
+ D.gridInto($('allGrid'),ps.filter(function(p){return !shown[p.id];}).slice(0,8));
 }
 
 if(page==='shop'||page==='category'){
@@ -50,7 +54,10 @@ if(page==='shop'||page==='category'){
   var qq=(qInput?qInput.value:'').toLowerCase();if(qq)list=list.filter(function(p){return (p.name+' '+p.sku+' '+p.material+' '+D.catName(p.category)).toLowerCase().indexOf(qq)>=0;});
   var so=$('fsort');if(so){if(so.value==='low')list.sort(function(a,b){return a.price-b.price;});if(so.value==='high')list.sort(function(a,b){return b.price-a.price;});if(so.value==='name')list.sort(function(a,b){return a.name.localeCompare(b.name);});}
   return list;}
+ var ftog=$('filtersToggle'),fbody=$('filtersBody');
+ if(ftog&&fbody){ftog.addEventListener('click',function(){var open=fbody.classList.toggle('open');ftog.setAttribute('aria-expanded',open?'true':'false');});}
  function render(){var list=current();var cnt=$('resCount');if(cnt)cnt.textContent=list.length+' jackets';
+  var fc=$('fCount');if(fc){var nf=0;['fcat','fmat','fsize','fprice','fsort'].forEach(function(id){var el=$(id);if(el&&el.value)nf++;});fc.textContent=nf?nf+' active':'';fc.style.display=nf?'':'none';}
   var rows=$('rowsList'),grid=$('gridList');
   if(view==='rows'){rows.style.display='';grid.style.display='none';rows.innerHTML=list.length?list.map(D.rowHTML).join(''):'<div class="empty"><h3>No jackets found</h3><p class="muted">No jackets match these filters. Clear a filter or browse the full catalogue.</p><a class="btn" href="shop.html">Browse All Jackets</a></div>';}
   else{grid.style.display='';rows.style.display='none';D.gridInto(grid,list);}}
@@ -172,17 +179,17 @@ if(page==='gallery'){
 if(page==='admin'){
  var s=D.S();
  function set(id,v){var el=$(id);if(el)el.value=v==null?'':v;}
- set('aWhatsapp',s.whatsapp);set('aEmail',s.email);set('aAnnounce',s.announcement);set('aBankName',s.bankName);set('aAccTitle',s.accountTitle);set('aAccNum',s.accountNumber);set('aIban',s.iban);set('aCodNote',s.payments.cod.note);
+ set('aWhatsapp',s.whatsapp);set('aEmail',s.email);set('aAnnounce',s.announcement);set('aAnnounceShort',s.announcementShort||'Premium Quality Jackets. Wholesale Supplier.');set('aBankName',s.bankName);set('aAccTitle',s.accountTitle);set('aAccNum',s.accountNumber);set('aIban',s.iban);set('aCodNote',s.payments.cod.note);
  $('aPayCod').checked=!!s.payments.cod.on;$('aPayBank').checked=!!s.payments.bank.on;$('aPayWa').checked=!!s.payments.whatsappOrder.on;
- $('aProdBody').innerHTML=D.products().map(function(p){return '<tr><td class="num">'+D.esc(p.sku)+'</td><td>'+D.esc(p.name)+'</td><td><input type="number" min="0" data-aprice="'+p.id+'" value="'+p.price+'" style="min-height:44px;width:110px;border:1px solid #B9B09A;border-radius:3px;padding:0 8px;font-size:1rem"></td>'
-  +'<td><select data-astock="'+p.id+'" style="min-height:44px;border:1px solid #B9B09A;border-radius:3px;font-size:1rem"><option'+(p.stock==='In Stock'?' selected':'')+'>In Stock</option><option'+(p.stock==='Low Stock'?' selected':'')+'>Low Stock</option><option'+(p.stock==='Out of Stock'?' selected':'')+'>Out of Stock</option></select></td></tr>';}).join('');
+ $('aProdBody').innerHTML=D.products().map(function(p){return '<tr><td class="num">'+D.esc(p.sku)+'</td><td>'+D.esc(p.name)+'</td><td data-label="Price (PKR)"><input type="number" min="0" data-aprice="'+p.id+'" value="'+p.price+'" style="min-height:44px;width:110px;border:1px solid #B9B09A;border-radius:3px;padding:0 8px;font-size:1rem"></td>'
+  +'<td data-label="Stock"><select data-astock="'+p.id+'" style="min-height:44px;border:1px solid #B9B09A;border-radius:3px;font-size:1rem"><option'+(p.stock==='In Stock'?' selected':'')+'>In Stock</option><option'+(p.stock==='Low Stock'?' selected':'')+'>Low Stock</option><option'+(p.stock==='Out of Stock'?' selected':'')+'>Out of Stock</option></select></td></tr>';}).join('');
  function renderOrders(){$('aOrders').innerHTML=D.state.orders.length?('<div class="table-scroll"><table class="spec"><thead><tr><th>Order</th><th>Customer</th><th>Method</th><th>Total</th><th>Receipt</th><th>Status</th></tr></thead><tbody>'
   +D.state.orders.map(function(o,i){return '<tr><td class="num">'+o.id+'</td><td>'+D.esc(o.name)+'<br><span class="muted">'+D.esc(o.city)+'</span></td><td>'+D.esc(o.method)+'</td><td class="num">'+D.fmt(o.total)+'</td><td>'+(o.receipt?D.esc(o.receipt):'None')+'</td><td><select data-ostatus="'+i+'" style="min-height:44px;border:1px solid #B9B09A;border-radius:3px;font-size:1rem">'+['New','Confirmed','Delivered','Cancelled'].map(function(st){return '<option'+(o.status===st?' selected':'')+'>'+st+'</option>';}).join('')+'</select></td></tr>';}).join('')
   +'</tbody></table></div>'):'<p class="muted">No orders yet. Orders placed on the store appear here.</p>';}
  renderOrders();
  $('aOrders').addEventListener('change',function(e){var el=e.target.closest('[data-ostatus]');if(!el)return;D.state.orders[parseInt(el.getAttribute('data-ostatus'),10)].status=el.value;D.save();D.toast('Order status saved.');});
  $('aSave').addEventListener('click',function(){
-  s.whatsapp=$('aWhatsapp').value.trim()||s.whatsapp;s.email=$('aEmail').value.trim();s.announcement=$('aAnnounce').value.trim()||s.announcement;
+  s.whatsapp=$('aWhatsapp').value.trim()||s.whatsapp;s.email=$('aEmail').value.trim();s.announcement=$('aAnnounce').value.trim()||s.announcement;var asEl=$('aAnnounceShort');if(asEl)s.announcementShort=asEl.value.trim()||s.announcementShort;
   s.bankName=$('aBankName').value;s.accountTitle=$('aAccTitle').value;s.accountNumber=$('aAccNum').value;s.iban=$('aIban').value;s.payments.cod.note=$('aCodNote').value;
   s.payments.cod.on=$('aPayCod').checked;s.payments.bank.on=$('aPayBank').checked;s.payments.whatsappOrder.on=$('aPayWa').checked;
   document.querySelectorAll('[data-aprice]').forEach(function(inp){var id=inp.getAttribute('data-aprice');var st=document.querySelector('[data-astock="'+id+'"]');var base=null;DEFAULT_PRODUCTS.forEach(function(p){if(p.id===id)base=p;});

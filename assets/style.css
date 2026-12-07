@@ -20,21 +20,26 @@ p{margin:0 0 1em}
 .num{font-variant-numeric:tabular-nums}
 .skip{position:absolute;left:-999px;top:0;background:#0B0B0B;color:#F3EAD0;padding:10px 16px;z-index:200}
 .skip:focus{left:8px;top:8px}
-/* Announcement: one slim line, always */
+/* Announcement: one slim line, always; short line on phones (D3-UX-06) */
 .announce{background:#0B0B0B;color:#F3EAD0;font-size:.82rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;text-align:center;padding:8px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-/* Header */
-.site-head{background:#0B0B0B;color:#F3EAD0;position:sticky;top:0;z-index:60;box-shadow:0 1px 0 rgba(0,0,0,.4)}
+.announce .a-short{display:none}
+@media (max-width:480px){.announce .a-long{display:none}.announce .a-short{display:inline}.announce{font-size:.7rem;letter-spacing:.01em;padding:8px 6px}}
+/* Header: ivory ground, ink foreground (D3-UX-01). The header element carries
+   id="site-head"; the old .site-head class rule never matched it, so the cream
+   foreground sat on the paper body ground at 1.11:1. */
+#site-head{background:#FAF6EC;color:#141414;position:sticky;top:0;z-index:60;box-shadow:0 1px 0 #E4DCC4}
 .head-row{display:flex;align-items:center;gap:10px;padding:10px 0}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#F3EAD0;min-height:44px}
-.brand img{width:46px;height:46px;border-radius:50%}
-.brand .bname{font-weight:700;font-size:1.02rem;line-height:1.1;color:#F3EAD0}
-.brand .btag{font-size:.72rem;color:#CFC4A5;letter-spacing:.05em;text-transform:uppercase}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#141414;min-height:44px;min-width:0}
+.brand img{width:46px;height:46px;border-radius:50%;flex:none}
+.brand .bname{font-weight:700;font-size:1.02rem;line-height:1.1;color:#141414}
+.brand .btag{font-size:.8rem;color:#7A5C0E;letter-spacing:.05em;text-transform:uppercase}
 .head-search{flex:1;display:none}
 .head-search form{display:flex;max-width:520px;margin:0 auto}
 .head-search input{flex:1;min-height:44px;border:0;padding:0 12px;font-size:1rem;border-radius:3px 0 0 3px;min-width:0}
 .head-search button{min-height:44px;border:0;background:#C9A227;color:#141414;font-weight:700;padding:0 18px;border-radius:0 3px 3px 0;cursor:pointer}
 .head-icons{margin-left:auto;display:flex;align-items:center;gap:2px}
-.icon-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;background:none;border:0;color:#F3EAD0;cursor:pointer;text-decoration:none;padding:8px}
+.icon-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;background:none;border:0;color:#141414;cursor:pointer;text-decoration:none;padding:8px}
+.drawer .icon-btn{color:#F3EAD0}
 .icon-btn svg{width:23px;height:23px}
 .count-badge{position:absolute;top:2px;right:0;background:#C9A227;color:#141414;font-size:.68rem;font-weight:700;min-width:19px;height:19px;border-radius:50%;display:flex;align-items:center;justify-content:center;padding:0 4px}
 .burger{display:inline-flex}
@@ -49,7 +54,7 @@ p{margin:0 0 1em}
 .drawer .d-close{margin-left:auto}
 .drawer a{display:flex;align-items:center;min-height:44px;color:#F3EAD0;text-decoration:none;font-weight:700;padding:6px 4px}
 .drawer .d-sub a{font-weight:400;padding-left:18px;font-size:.95rem}
-.drawer .d-head{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:#CFC4A5;margin:16px 0 2px}
+.drawer .d-head{font-size:.8125rem;letter-spacing:.08em;text-transform:uppercase;color:#CFC4A5;margin:16px 0 2px}
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:110;opacity:0;pointer-events:none;transition:opacity .25s}
 .scrim.on{opacity:1;pointer-events:auto}
 .mobile-search{display:none;background:#171410;padding:10px 0}
@@ -99,7 +104,12 @@ p{margin:0 0 1em}
 .p-card .p-img img{width:100%;aspect-ratio:4/5;object-fit:cover}
 .p-in{padding:10px 12px 12px;display:flex;flex-direction:column;gap:3px;flex:1}
 .p-cat{font-size:.8rem;color:#4D4633;text-transform:uppercase;letter-spacing:.05em}
-.p-name{font-weight:700;font-size:.97rem;line-height:1.3;text-decoration:none;color:#141414}
+/* Card eyebrow: smaller type plus a fixed two-line reserve so sibling cards
+   align whether the category name wraps or not (D3-UX-16) */
+.p-card .p-cat{font-size:.78rem;letter-spacing:.04em;line-height:1.3;min-height:2.6em}
+/* Product-page category link gets a full 44px hit area (D3-UX-10) */
+a.p-cat{display:inline-flex;align-items:center;min-height:44px;padding:6px 0}
+.p-name{font-weight:700;font-size:.97rem;line-height:1.3;text-decoration:none;color:#141414;display:block;min-height:44px}
 .p-meta{font-size:.85rem;color:#4D4633}
 .p-price{font-weight:700;font-size:1.08rem;color:#141414;margin-top:2px}
 .p-stock{font-size:.83rem;display:flex;align-items:center;gap:6px;color:#4D4633}
@@ -109,9 +119,25 @@ p{margin:0 0 1em}
 .wish-btn{position:absolute;top:6px;right:6px;width:44px;height:44px;background:none;border:0;cursor:pointer;z-index:4;display:flex;align-items:center;justify-content:center}
 .wish-btn svg{width:24px;height:24px;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))}
 .p-card .btn{margin-top:auto;width:100%}
-/* Trade rows (Shop quick-order list) */
-.trade-row{background:#FFF;border-radius:6px;padding:10px 12px;display:grid;grid-template-columns:74px 1fr;gap:12px;margin-bottom:10px;position:relative}
+/* Trade rows (Shop quick-order list): thumb / main / side areas so the
+   tablet layout can move price + buy to the right end (D3-UX-05) */
+.trade-row{background:#FFF;border-radius:6px;padding:10px 12px;display:grid;grid-template-columns:74px 1fr;grid-template-areas:"img main" "img side";gap:4px 12px;margin-bottom:10px;position:relative}
+.trade-row>a{grid-area:img}
+.trade-row .tr-main{grid-area:main}
+.trade-row .tr-side{grid-area:side}
 .trade-row img{width:74px;height:92px;object-fit:cover;border-radius:4px}
+@media (min-width:600px) and (max-width:1024px){
+ .trade-row{grid-template-columns:92px 1fr auto;grid-template-areas:"img main side";gap:4px 14px}
+ .trade-row img{width:92px;height:114px}
+ .trade-row .tr-side{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+ .trade-row .tr-price{font-size:1.12rem}
+ .trade-row .tr-buy{justify-content:flex-end;margin-top:0;max-width:290px}
+}
+@media (min-width:1025px){
+ .trade-row{grid-template-columns:92px 1fr;grid-template-areas:"img main" "img side"}
+ .trade-row .tr-side{display:block}
+ .trade-row .tr-buy{justify-content:flex-start;max-width:none}
+}
 .tr-name{font-weight:700;text-decoration:none;color:#141414;line-height:1.3;display:inline-block}
 .tr-meta{font-size:.85rem;color:#4D4633}
 .tr-price{font-weight:700}
@@ -127,6 +153,15 @@ p{margin:0 0 1em}
 .filters label{font-weight:700;font-size:.88rem;display:block;margin-bottom:4px}
 .filters select,.filters input{width:100%;min-height:44px;border:1px solid #B9B09A;border-radius:3px;padding:0 10px;font-size:1rem;background:#FFF;margin-bottom:12px}
 .shop-layout{display:grid;grid-template-columns:1fr;gap:0}
+/* Phone: filters collapse behind one "Filter & sort" button so the first
+   product is not pushed past a screen of form fields (D3-UX-04) */
+.filters-toggle{display:none}
+@media (max-width:767px){
+ .filters-toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:48px;margin-top:12px;background:#141414;color:#F3EAD0;border:0;border-radius:3px;font-weight:700;font-size:1rem;padding:10px 14px;cursor:pointer;font-family:inherit}
+ .filters-toggle .f-badge{background:#C9A227;color:#141414;border-radius:10px;font-size:.78rem;font-weight:700;padding:2px 9px}
+ .filters-body{display:none}
+ .filters-body.open{display:block;padding-top:12px}
+}
 /* Tables: always inside a scroll container on small screens */
 .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-bottom:18px}
 table.spec{border-collapse:collapse;width:100%;min-width:520px;background:#FFF}
@@ -134,6 +169,27 @@ table.spec th,table.spec td{text-align:left;padding:10px 12px;font-size:.95rem;v
 table.spec th{font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:#4D4633}
 table.spec tbody tr{border-top:1px solid #E4DCC4}
 table.spec.plain{min-width:0}
+/* Size Guide on phones: drop the duplicate cm column and let the headers
+   wrap, so all five remaining columns fit the screen with no sideways
+   scroll and nothing cut off (D3-UX-02) */
+@media (max-width:480px){
+ table.spec.sg-table{min-width:0;table-layout:fixed;width:100%}
+ .sg-table .col-cm{display:none}
+ .sg-table th{white-space:normal;line-height:1.25}
+ .sg-table td{white-space:nowrap}
+ table.spec.sg-table th,table.spec.sg-table td{padding:9px 7px}
+}
+/* Admin products on phones: stacked rows, price and stock full width,
+   nothing off screen (D3-UX-03) */
+@media (max-width:767px){
+ table.spec.admin-prod{min-width:0}
+ table.spec.admin-prod thead{display:none}
+ table.spec.admin-prod,table.spec.admin-prod tbody,table.spec.admin-prod tr,table.spec.admin-prod td{display:block;width:100%}
+ table.spec.admin-prod tr{padding:10px 0}
+ table.spec.admin-prod td{padding:4px 0;border:0}
+ table.spec.admin-prod td[data-label]::before{content:attr(data-label);display:block;font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:#4D4633;margin-bottom:4px}
+ table.spec.admin-prod td input,table.spec.admin-prod td select{width:100%!important}
+}
 /* Dark band */
 .band{background:#0B0B0B;color:#F3EAD0;padding:30px 0;margin-top:30px}
 .band h2,.band h3{color:#F3EAD0}
@@ -155,8 +211,14 @@ table.spec.plain{min-width:0}
 .qty-in{width:76px;min-height:44px;border:1px solid #B9B09A;border-radius:3px;padding:0 10px;font-size:1rem}
 /* Forms */
 form .fld{margin-bottom:14px}
+.fld{margin-bottom:14px}
 form label{font-weight:700;display:block;margin-bottom:5px;font-size:.95rem}
 form input[type=text],form input[type=email],form input[type=tel],form input[type=number],form textarea,form select{width:100%;min-height:44px;border:1px solid #B9B09A;border-radius:3px;padding:9px 11px;font-size:1rem;background:#FFF;font-family:inherit}
+/* Admin fields live in .fld blocks, not a <form>, so the form rule above
+   never reached them and they rendered at the browser default 185x21px
+   (D3-UX-11). Same full-width 44px treatment, label above field. */
+.fld label{font-weight:700;display:block;margin-bottom:5px;font-size:.95rem}
+.fld input[type=text],.fld input[type=email],.fld input[type=tel],.fld input[type=number],.fld textarea,.fld select{width:100%;min-height:44px;border:1px solid #B9B09A;border-radius:3px;padding:9px 11px;font-size:1rem;background:#FFF;font-family:inherit}
 form textarea{min-height:110px}
 .panel{background:#FFF;border-radius:6px;padding:18px;margin-bottom:16px}
 .pay-opt{display:flex;gap:12px;align-items:flex-start;padding:12px 2px}
@@ -192,6 +254,7 @@ form textarea{min-height:110px}
 .site-foot .fbrand{display:flex;gap:12px;align-items:flex-start}
 .site-foot .fbrand img{width:56px;height:56px;border-radius:50%}
 .foot-credit{border-top:1px solid #33302A;margin-top:22px;padding-top:14px;font-size:.9rem;color:#CFC4A5;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
+.foot-credit a{min-height:44px;padding:10px 4px}
 /* WhatsApp float: square to the token system */
 .wa-float{position:fixed;right:14px;bottom:14px;z-index:90;width:52px;height:52px;background:#1FA855;border-radius:6px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.3)}
 .wa-float svg{width:28px;height:28px}
@@ -202,10 +265,31 @@ form textarea{min-height:110px}
 .crumb a{color:#7A5C0E;display:inline-flex;align-items:center;min-height:44px;padding:2px 0}
 .notice{background:#F1EAD6;border-radius:6px;padding:12px 14px;font-size:.95rem;margin-bottom:14px}
 .prose{max-width:760px}
+/* Product page guide links get a 44px hit area (D3-UX-10) */
+.guide-links a{display:inline-flex;align-items:center;min-height:44px;padding:6px 2px}
 .prose img{border-radius:6px;margin:14px 0}
 .split{display:grid;grid-template-columns:1fr;gap:18px;align-items:start}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:20px;background:#141414;color:#F3EAD0;padding:12px 18px;border-radius:6px;z-index:150;font-weight:700;display:none;max-width:92vw;text-align:center}
 .toast.show{display:block}
+/* Compact phone header (D3-UX-07): one-line wordmark, no tagline, ~64px row */
+@media (max-width:767px){
+ .head-row{gap:6px;padding:8px 0}
+ .brand{gap:8px}
+ .brand img{width:44px;height:44px}
+ .brand .bname{font-size:1.06rem;white-space:nowrap}
+ .brand .btag{display:none}
+ .icon-btn{padding:6px}
+}
+/* Product grids step to 3 per row from 600px so tablet pages do not run
+   eight tall 2-up rows (D3-UX-08) */
+@media (min-width:600px){
+ .p-grid{grid-template-columns:repeat(3,1fr)}
+}
+/* Product detail goes two-column from 700px, so at tablet the price and
+   buying controls are not pushed below a full-width image (D3-UX-13) */
+@media (min-width:700px){
+ .pd-grid{grid-template-columns:1.05fr 1fr;gap:28px}
+}
 @media (min-width:640px){
  .cat-grid{grid-template-columns:repeat(3,1fr)}
  .g-grid{grid-template-columns:repeat(3,1fr)}
@@ -218,10 +302,8 @@ form textarea{min-height:110px}
  .cat-strip{display:block}
  .slide img{height:440px}
  .p-grid{grid-template-columns:repeat(3,1fr);gap:16px}
- .pd-grid{grid-template-columns:1.05fr 1fr;gap:28px}
  .shop-layout{grid-template-columns:230px 1fr;gap:20px}
  .filters{position:sticky;top:120px}
- .trade-row{grid-template-columns:92px 1fr}
  .trade-row img{width:92px;height:114px}
 }
 @media (min-width:1200px){

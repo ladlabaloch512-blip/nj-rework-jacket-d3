@@ -42,10 +42,10 @@ function rowHTML(p){var out=p.stock==='Out of Stock';
  var sizeOpts=p.sizes.map(function(s){return '<option'+(s==='M'?' selected':'')+'>'+s+'</option>';}).join('');
  return '<div class="trade-row" data-card="'+p.id+'">'
  +'<a href="product.html?id='+p.id+'"><img src="'+p.images[0]+'" alt="'+esc(p.name)+'" loading="lazy"></a>'
- +'<div><a class="tr-name" href="product.html?id='+p.id+'">'+esc(p.name)+'</a>'
+ +'<div class="tr-main"><a class="tr-name" href="product.html?id='+p.id+'">'+esc(p.name)+'</a>'
  +'<div class="tr-meta num">'+esc(p.sku)+' | '+esc(catName(p.category))+' | '+esc(p.material)+' | '+esc(p.color)+'</div>'
- +'<div class="tr-meta">'+stockHTML(p)+'</div>'
- +'<span class="tr-price num">'+fmt(p.price)+'</span>'
+ +'<div class="tr-meta">'+stockHTML(p)+'</div></div>'
+ +'<div class="tr-side"><span class="tr-price num">'+fmt(p.price)+'</span>'
  +(out?'':'<div class="tr-buy"><label class="muted" for="sz-'+p.id+'">Size</label><select id="sz-'+p.id+'" data-size="'+p.id+'">'+sizeOpts+'</select>'
  +'<label class="muted" for="qt-'+p.id+'">Qty</label><input type="number" id="qt-'+p.id+'" data-qty="'+p.id+'" value="1" min="1" max="999">'
  +'<button class="btn" type="button" data-addrow="'+p.id+'">Add to Cart</button></div>')
@@ -61,7 +61,7 @@ var ICON={
 function renderChrome(){
  var head=document.getElementById('site-head');if(!head)return;
  var cats=DEFAULT_CATEGORIES.map(function(c){return '<a href="category.html?cat='+c.slug+'">'+esc(c.name)+'</a>';}).join('');
- head.innerHTML='<div class="announce">'+esc(S().announcement)+'</div>'
+ head.innerHTML='<div class="announce"><span class="a-long">'+esc(S().announcement)+'</span><span class="a-short">'+esc(S().announcementShort||'Premium Quality Jackets. Wholesale Supplier.')+'</span></div>'
  +'<div class="wrap head-row">'
  +'<button class="icon-btn burger" id="burger" aria-label="Open menu" aria-expanded="false">'+ICON.menu+'</button>'
  +'<a class="brand" href="index.html"><img src="assets/logo.jpg" alt="NJ Rework Jacket logo"><span><span class="bname">NJ Rework Jacket</span><br><span class="btag">Wholesale Supplier</span></span></a>'
@@ -92,12 +92,12 @@ function renderChrome(){
  +'<nav aria-label="Shop"><h3>Shop</h3><a href="shop.html">All Jackets</a><br><a href="wholesale.html">Wholesale / Bulk Orders</a><br><a href="wishlist.html">Wishlist</a><br><a href="cart.html">Cart</a></nav>'
  +'<nav aria-label="Categories"><h3>Categories</h3>'+DEFAULT_CATEGORIES.map(function(c){return '<a href="category.html?cat='+c.slug+'">'+esc(c.name)+'</a><br>';}).join('')+'</nav>'
  +'<div><h3>Contact &amp; Help</h3>'
- +'<a href="'+waLink()+'" target="_blank" rel="noopener">WhatsApp: <span data-wa-num>'+esc(S().whatsapp)+'</span></a><br>'
+ +'<a href="'+waLink()+'" target="_blank" rel="noopener">WhatsApp:&nbsp;<span data-wa-num>'+esc(S().whatsapp)+'</span></a><br>'
  +(S().email?'<a href="mailto:'+esc(S().email)+'">Email: '+esc(S().email)+'</a><br>':'<span style="display:inline-flex;min-height:44px;align-items:center">Email: to be confirmed</span><br>')
  +'<a href="faq.html">FAQ</a><br><a href="size-guide.html">Size Guide</a><br><a href="care-guide.html">Jacket Care Guide</a><br><a href="contact.html">Contact</a></div>'
  +'</div>'
  +'<p style="margin:16px 0 0;font-size:.92rem;color:#CFC4A5">Payment options at checkout: '+esc(payNames.join(', '))+'. Delivery charges and times are confirmed on order.</p>'
- +'<div class="foot-credit"><span>Crafted by ABIZ Global Services</span><span><a href="privacy.html" style="min-height:0;padding:0">Privacy</a> &nbsp; <a href="terms.html" style="min-height:0;padding:0">Terms</a> &nbsp; <a href="admin.html" style="min-height:0;padding:0">Admin</a></span></div></div>';
+ +'<div class="foot-credit"><span>Crafted by ABIZ Global Services</span><span><a href="privacy.html">Privacy</a> &nbsp; <a href="terms.html">Terms</a> &nbsp; <a href="admin.html">Admin</a></span></div></div>';
  var nl=document.getElementById('nlform');if(nl)nl.addEventListener('submit',function(ev){ev.preventDefault();var em=document.getElementById('nlemail').value.trim();if(em){state.subs.push(em);save();document.getElementById('nlmsg').textContent='Thanks, you are on the list.';nl.reset();}});
  }
  var fl=document.createElement('div');

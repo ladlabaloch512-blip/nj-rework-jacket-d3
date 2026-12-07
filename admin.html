@@ -6,7 +6,7 @@
 <title>Admin Settings: NJ Rework Jacket</title>
 <meta name="description" content="Demo admin for the Design 3 store: settings, payment toggles, bank details, product prices and stock, orders.">
 <link rel="icon" href="assets/logo.jpg">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=7">
 </head>
 <body data-page="admin">
 <a class="skip" href="#main">Skip to content</a>
@@ -20,6 +20,7 @@
     <div class="fld"><label for="aWhatsapp">WhatsApp number (the single setting every WhatsApp button uses)</label><input type="text" id="aWhatsapp"></div>
     <div class="fld"><label for="aEmail">Store email (blank shows "Email: to be confirmed")</label><input type="email" id="aEmail"></div>
     <div class="fld"><label for="aAnnounce">Announcement bar line</label><input type="text" id="aAnnounce"></div>
+    <div class="fld"><label for="aAnnounceShort">Announcement bar line, short version (shown on phones)</label><input type="text" id="aAnnounceShort"></div>
   </section>
 
   <section class="panel">
@@ -37,7 +38,7 @@
   <section class="panel">
     <h2 style="font-size:1.15rem">Products: Price and Stock</h2>
     <div class="table-scroll">
-      <table class="spec">
+      <table class="spec admin-prod">
         <thead><tr><th scope="col">SKU</th><th scope="col">Product</th><th scope="col">Price (PKR)</th><th scope="col">Stock</th></tr></thead>
         <tbody id="aProdBody"></tbody>
       </table>
@@ -56,8 +57,8 @@
   </p>
 </div></main>
 <footer id="site-foot" class="site-foot"></footer>
-<script src="assets/data.js"></script>
-<script src="assets/app.js"></script>
-<script src="assets/page.js"></script>
+<script src="assets/data.js?v=7"></script>
+<script src="assets/app.js?v=7"></script>
+<script src="assets/page.js?v=7"></script>
 </body>
 </html>

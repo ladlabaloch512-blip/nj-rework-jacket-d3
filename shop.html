@@ -6,7 +6,7 @@
 <title>Shop All Jackets: NJ Rework Jacket</title>
 <meta name="description" content="The full NJ Rework Jacket trade catalogue: 24 jackets in 6 categories with SKU, material, sizes and quick ordering by size and quantity.">
 <link rel="icon" href="assets/logo.jpg">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=7">
 </head>
 <body data-page="shop">
 <a class="skip" href="#main">Skip to content</a>
@@ -19,6 +19,8 @@
     <aside class="filters" aria-label="Filters">
       <label for="fq">Search</label>
       <input type="search" id="fq" placeholder="Name, SKU, material">
+      <button type="button" class="filters-toggle" id="filtersToggle" aria-expanded="false" aria-controls="filtersBody"><span>Filter &amp; sort</span><span class="f-badge" id="fCount" style="display:none"></span></button>
+      <div class="filters-body" id="filtersBody">
       <label for="fcat">Category</label>
       <select id="fcat"><option value="">All categories</option><option value="rework-jackets">Rework Jackets</option><option value="workwear-jackets">Workwear Jackets</option><option value="leather-jackets">Leather Jackets</option><option value="denim-jackets">Denim Jackets</option><option value="bomber-jackets">Bomber Jackets</option><option value="winter-polyester-jackets">Winter &amp; Polyester Jackets</option></select>
       <label for="fmat">Material</label>
@@ -29,6 +31,7 @@
       <select id="fprice"><option value="">Any price</option><option value="6000">Up to PKR 6,000</option><option value="8000">Up to PKR 8,000</option><option value="16000">Up to PKR 16,000</option></select>
       <label for="fsort">Sort</label>
       <select id="fsort"><option value="">Catalogue order</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option><option value="name">Name, A to Z</option></select>
+      </div>
     </aside>
     <div>
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap">
@@ -45,8 +48,8 @@
   </div>
 </div></main>
 <footer id="site-foot" class="site-foot"></footer>
-<script src="assets/data.js"></script>
-<script src="assets/app.js"></script>
-<script src="assets/page.js"></script>
+<script src="assets/data.js?v=7"></script>
+<script src="assets/app.js?v=7"></script>
+<script src="assets/page.js?v=7"></script>
 </body>
 </html>
