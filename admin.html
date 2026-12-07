@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Settings: NJ Rework Jacket</title>
+<meta name="description" content="Demo admin for the Design 3 store: settings, payment toggles, bank details, product prices and stock, orders.">
+<link rel="icon" href="assets/logo.jpg">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="admin">
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-head"></header>
+<main id="main"><div class="wrap">
+  <h1 style="margin-top:20px">Admin: Store Settings</h1>
+  <p class="muted" style="max-width:760px">Local demo admin for Design 3, no password. Everything saved here is read by the storefront from the same stored settings, so a price, the WhatsApp number or a payment toggle changed here shows on the store straight away. <span id="aCounts"></span></p>
+
+  <section class="panel">
+    <h2 style="font-size:1.15rem">Site Settings</h2>
+    <div class="fld"><label for="aWhatsapp">WhatsApp number (the single setting every WhatsApp button uses)</label><input type="text" id="aWhatsapp"></div>
+    <div class="fld"><label for="aEmail">Store email (blank shows "Email: to be confirmed")</label><input type="email" id="aEmail"></div>
+    <div class="fld"><label for="aAnnounce">Announcement bar line</label><input type="text" id="aAnnounce"></div>
+  </section>
+
+  <section class="panel">
+    <h2 style="font-size:1.15rem">Payment Options (on / off)</h2>
+    <div class="fld"><label><input type="checkbox" id="aPayCod" style="width:22px;height:22px;vertical-align:-4px"> Cash on Delivery on</label></div>
+    <div class="fld"><label for="aCodNote">Cash on Delivery note</label><input type="text" id="aCodNote"></div>
+    <div class="fld"><label><input type="checkbox" id="aPayBank" style="width:22px;height:22px;vertical-align:-4px"> Bank Transfer on</label></div>
+    <div class="fld"><label for="aBankName">Bank name (dummy placeholder, replace with the real bank)</label><input type="text" id="aBankName"></div>
+    <div class="fld"><label for="aAccTitle">Account title (dummy placeholder)</label><input type="text" id="aAccTitle"></div>
+    <div class="fld"><label for="aAccNum">Account number (dummy placeholder)</label><input type="text" id="aAccNum"></div>
+    <div class="fld"><label for="aIban">IBAN (dummy placeholder)</label><input type="text" id="aIban"></div>
+    <div class="fld" style="margin-bottom:0"><label><input type="checkbox" id="aPayWa" style="width:22px;height:22px;vertical-align:-4px"> Order via WhatsApp on</label></div>
+  </section>
+
+  <section class="panel">
+    <h2 style="font-size:1.15rem">Products: Price and Stock</h2>
+    <div class="table-scroll">
+      <table class="spec">
+        <thead><tr><th scope="col">SKU</th><th scope="col">Product</th><th scope="col">Price (PKR)</th><th scope="col">Stock</th></tr></thead>
+        <tbody id="aProdBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2 style="font-size:1.15rem">Orders</h2>
+    <div id="aOrders"></div>
+  </section>
+
+  <p style="display:flex;gap:14px;flex-wrap:wrap;align-items:center">
+    <button class="btn" id="aSave" type="button">Save All Settings</button>
+    <button class="tlink" id="aReset" type="button">Reset demo data</button>
+    <a class="tlink" href="index.html">View storefront</a>
+  </p>
+</div></main>
+<footer id="site-foot" class="site-foot"></footer>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/page.js"></script>
+</body>
+</html>

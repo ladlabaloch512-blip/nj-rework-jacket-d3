@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout: NJ Rework Jacket</title>
+<meta name="description" content="Check out with Cash on Delivery, Bank Transfer or Order via WhatsApp at NJ Rework Jacket.">
+<link rel="icon" href="assets/logo.jpg">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="checkout">
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-head"></header>
+<main id="main"><div class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="cart.html">Cart</a> / Checkout</nav>
+  <h1>Checkout</h1>
+  <div class="empty" id="coEmpty" style="display:none">
+    <h2>Your cart is empty</h2>
+    <p class="muted">Add jackets to the cart first, then come back to check out.</p>
+    <a class="btn" href="shop.html">Browse Jackets</a>
+  </div>
+  <div id="coFormWrap" style="display:none">
+    <form id="coForm">
+      <div class="split">
+        <div>
+          <section class="panel">
+            <h2 style="font-size:1.15rem">Your Details</h2>
+            <div class="fld"><label for="coName">Full name</label><input type="text" id="coName" required autocomplete="name"></div>
+            <div class="fld"><label for="coPhone">Phone / WhatsApp number</label><input type="tel" id="coPhone" required autocomplete="tel"></div>
+            <div class="fld"><label for="coCity">City</label><input type="text" id="coCity" required></div>
+            <div class="fld"><label for="coAddr">Address</label><input type="text" id="coAddr" required autocomplete="street-address"></div>
+            <div class="fld"><label for="coNote">Order note (optional)</label><textarea id="coNote" style="min-height:70px" placeholder="Business name, quantity notes, anything we should know"></textarea></div>
+          </section>
+          <section class="panel">
+            <h2 style="font-size:1.15rem">Payment Method</h2>
+            <div id="payOpts"></div>
+          </section>
+        </div>
+        <aside class="totals">
+          <h2 style="font-size:1.15rem">Order Summary</h2>
+          <div id="coItems"></div>
+          <div class="t-row"><span>Delivery</span><span class="muted">Confirmed on order</span></div>
+          <div class="t-row t-grand"><span>Total</span><span class="num" id="coTotal">PKR 0</span></div>
+          <p style="margin-top:14px"><button class="btn" type="submit" style="width:100%">Place Order</button></p>
+          <p class="muted" style="margin:0">Placing an order sends us your details. We reply to confirm quantities, delivery and payment before anything is finalised.</p>
+        </aside>
+      </div>
+    </form>
+  </div>
+</div></main>
+<footer id="site-foot" class="site-foot"></footer>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/page.js"></script>
+</body>
+</html>

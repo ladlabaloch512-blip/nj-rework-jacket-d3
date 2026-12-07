@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product: NJ Rework Jacket</title>
+<meta name="description" content="Jacket specification, sizes, price and stock at NJ Rework Jacket, wholesale supplier of premium quality jackets.">
+<link rel="icon" href="assets/logo.jpg">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="product">
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-head"></header>
+<main id="main"><div class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="shop.html">Shop</a> / <span id="pdNameCrumb">Product</span></nav>
+  <div class="pd-grid" style="margin-top:10px">
+    <div class="pd-main">
+      <img id="pdImg" src="assets/img/p01.jpg" alt="">
+      <div class="pd-thumbs" id="pdThumbs"></div>
+    </div>
+    <div>
+      <a class="p-cat" id="pdCat" href="shop.html" style="text-decoration:none">Category</a>
+      <h1 id="pdName" style="margin-top:4px">Product</h1>
+      <p class="muted num" style="margin-bottom:6px">SKU <span id="pdSku"></span></p>
+      <p class="p-price num" id="pdPrice" style="font-size:1.5rem"></p>
+      <p class="p-stock" id="pdStock" style="font-size:.95rem"></p>
+      <p id="pdDesc" style="margin-top:12px"></p>
+      <h3 style="margin-top:16px">Size</h3>
+      <div class="size-row" id="pdSizes" role="group" aria-label="Choose a size"></div>
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:8px">
+        <label for="pdQty" style="font-weight:700">Qty</label>
+        <input class="qty-in" type="number" id="pdQty" value="1" min="1" max="999">
+      </div>
+      <p style="margin-top:16px"><button class="btn" id="pdAdd" type="button" style="width:100%;max-width:420px">Add to Cart</button></p>
+      <p style="margin:0">
+        <button class="tlink" id="pdWish" type="button">Save to wishlist</button>
+        <a class="tlink" id="pdWa" href="#" target="_blank" rel="noopener">Enquire on WhatsApp</a>
+        <a class="tlink" id="pdShare" href="#" target="_blank" rel="noopener">Share on WhatsApp</a>
+      </p>
+      <h3 style="margin-top:20px">Specification</h3>
+      <div class="table-scroll"><table class="spec plain"><tbody id="specBody"></tbody></table></div>
+      <p class="muted">Wholesale terms, delivery charges and times are confirmed when we reply to your enquiry. <a href="size-guide.html">Size Guide</a> | <a href="care-guide.html">Jacket Care Guide</a></p>
+    </div>
+  </div>
+  <section class="section">
+    <div class="sec-head"><h2>More in This Category</h2></div>
+    <div class="p-grid" id="relGrid"></div>
+  </section>
+</div></main>
+<footer id="site-foot" class="site-foot"></footer>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/page.js"></script>
+</body>
+</html>

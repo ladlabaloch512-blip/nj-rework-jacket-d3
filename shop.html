@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop All Jackets: NJ Rework Jacket</title>
+<meta name="description" content="The full NJ Rework Jacket trade catalogue: 24 jackets in 6 categories with SKU, material, sizes and quick ordering by size and quantity.">
+<link rel="icon" href="assets/logo.jpg">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="shop">
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-head"></header>
+<main id="main"><div class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / Shop</nav>
+  <h1>Shop All Jackets</h1>
+  <p class="muted" style="max-width:720px">The trade catalogue view: every jacket with its SKU, material and stock status. Pick a size and quantity on the row and add straight to the cart, or switch to the grid view. Prices are starting catalogue prices.</p>
+  <div class="shop-layout">
+    <aside class="filters" aria-label="Filters">
+      <label for="fq">Search</label>
+      <input type="search" id="fq" placeholder="Name, SKU, material">
+      <label for="fcat">Category</label>
+      <select id="fcat"><option value="">All categories</option><option value="rework-jackets">Rework Jackets</option><option value="workwear-jackets">Workwear Jackets</option><option value="leather-jackets">Leather Jackets</option><option value="denim-jackets">Denim Jackets</option><option value="bomber-jackets">Bomber Jackets</option><option value="winter-polyester-jackets">Winter &amp; Polyester Jackets</option></select>
+      <label for="fmat">Material</label>
+      <select id="fmat"><option value="">All materials</option><option>Canvas</option><option>Leather</option><option>Denim</option><option>Polyester</option></select>
+      <label for="fsize">Size</label>
+      <select id="fsize"><option value="">All sizes</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select>
+      <label for="fprice">Max price</label>
+      <select id="fprice"><option value="">Any price</option><option value="6000">Up to PKR 6,000</option><option value="8000">Up to PKR 8,000</option><option value="16000">Up to PKR 16,000</option></select>
+      <label for="fsort">Sort</label>
+      <select id="fsort"><option value="">Catalogue order</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option><option value="name">Name, A to Z</option></select>
+    </aside>
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap">
+        <strong id="resCount" class="num">24 jackets</strong>
+        <div class="view-toggle" id="viewToggle" role="group" aria-label="View">
+          <button type="button" data-view="rows" aria-pressed="true">List</button>
+          <button type="button" data-view="grid" aria-pressed="false">Grid</button>
+        </div>
+      </div>
+      <div id="rowsList"></div>
+      <div class="p-grid" id="gridList" style="display:none"></div>
+      <noscript><p class="notice">This catalogue needs JavaScript to load products. Message us on WhatsApp for the current range.</p></noscript>
+    </div>
+  </div>
+</div></main>
+<footer id="site-foot" class="site-foot"></footer>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/page.js"></script>
+</body>
+</html>

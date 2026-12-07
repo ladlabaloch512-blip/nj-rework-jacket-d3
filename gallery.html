@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gallery: NJ Rework Jacket</title>
+<meta name="description" content="Jacket gallery grouped by category at NJ Rework Jacket: products, range highlights and fabric details.">
+<link rel="icon" href="assets/logo.jpg">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="gallery">
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-head"></header>
+<main id="main"><div class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / Gallery</nav>
+  <h1>Gallery</h1>
+  <p class="muted">Every picture links to its product or category. Filter by category to scan one range at a time.</p>
+  <div class="view-toggle" id="gFilters" role="group" aria-label="Filter gallery by category" style="flex-wrap:wrap;margin-bottom:16px">
+    <button type="button" data-gcat="" aria-pressed="true">All</button>
+    <button type="button" data-gcat="rework-jackets" aria-pressed="false">Rework</button>
+    <button type="button" data-gcat="workwear-jackets" aria-pressed="false">Workwear</button>
+    <button type="button" data-gcat="leather-jackets" aria-pressed="false">Leather</button>
+    <button type="button" data-gcat="denim-jackets" aria-pressed="false">Denim</button>
+    <button type="button" data-gcat="bomber-jackets" aria-pressed="false">Bomber</button>
+    <button type="button" data-gcat="winter-polyester-jackets" aria-pressed="false">Winter &amp; Polyester</button>
+  </div>
+  <div class="g-grid" id="gGrid"></div>
+</div></main>
+<footer id="site-foot" class="site-foot"></footer>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/page.js"></script>
+</body>
+</html>

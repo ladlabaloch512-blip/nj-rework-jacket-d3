@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thank You: NJ Rework Jacket</title>
+<meta name="description" content="Your order has been received by NJ Rework Jacket.">
+<link rel="icon" href="assets/logo.jpg">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="confirmation">
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-head"></header>
+<main id="main"><div class="wrap">
+  <div class="empty" id="cfNone" style="display:none;margin-top:22px">
+    <h1>No order found</h1>
+    <p class="muted">This page shows your most recent order on this browser. If you have just placed an order and do not see it, contact us on WhatsApp.</p>
+    <a class="btn" href="shop.html">Browse Jackets</a>
+  </div>
+  <div id="cfWrap" style="display:none;margin-top:22px">
+    <h1>Thank You, Your Order Is In</h1>
+    <p>Order number: <strong class="num" id="cfId"></strong></p>
+    <p>Payment method: <strong id="cfMethod"></strong></p>
+    <section class="panel" style="max-width:640px">
+      <h2 style="font-size:1.1rem">What You Ordered</h2>
+      <div id="cfItems"></div>
+      <div style="display:flex;justify-content:space-between;border-top:1px solid #E4DCC4;margin-top:8px;padding-top:10px"><span>Total</span><strong class="num" id="cfTotal"></strong></div>
+      <p class="muted" id="cfReceipt" style="margin-top:8px"></p>
+    </section>
+    <h2 style="font-size:1.1rem">What Happens Next</h2>
+    <p class="muted" style="max-width:640px">We review your order and reply on your phone or WhatsApp to confirm quantities, delivery charges and times, and payment. Nothing is charged or finalised before that confirmation.</p>
+    <p><a class="btn" href="shop.html">Continue Shopping</a></p>
+    <p style="margin:0"><a class="tlink" id="cfWa" href="#" target="_blank" rel="noopener">Ask about this order on WhatsApp</a></p>
+  </div>
+</div></main>
+<footer id="site-foot" class="site-foot"></footer>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/page.js"></script>
+</body>
+</html>
