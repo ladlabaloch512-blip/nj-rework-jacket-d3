@@ -27,7 +27,8 @@ p{margin:0 0 1em}
 /* Header: ivory ground, ink foreground (D3-UX-01). The header element carries
    id="site-head"; the old .site-head class rule never matched it, so the cream
    foreground sat on the paper body ground at 1.11:1. */
-#site-head{background:#FAF6EC;color:#141414;position:sticky;top:0;z-index:60;box-shadow:0 1px 0 #E4DCC4}
+#site-head{background:#FAF6EC;color:#141414;position:sticky;top:0;z-index:60;box-shadow:0 1px 0 #E4DCC4;transition:box-shadow .25s ease}
+#site-head.scrolled{box-shadow:0 1px 0 #E4DCC4,0 6px 18px rgba(20,20,20,.14)}
 .head-row{display:flex;align-items:center;gap:10px;padding:10px 0}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#141414;min-height:44px;min-width:0}
 .brand img{width:46px;height:46px;border-radius:50%;flex:none}
@@ -63,18 +64,22 @@ p{margin:0 0 1em}
 .mobile-search input{flex:1;min-height:44px;border:0;border-radius:3px 0 0 3px;padding:0 12px;font-size:1rem;min-width:0}
 .mobile-search button{min-height:44px;border:0;background:#C9A227;color:#141414;font-weight:700;padding:0 16px;border-radius:0 3px 3px 0;cursor:pointer}
 /* Buttons: one solid primary; secondary is a quiet text link */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#C9A227;color:#141414;font-weight:700;border:0;border-radius:3px;min-height:44px;padding:10px 20px;font-size:1rem;cursor:pointer;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#C9A227;color:#141414;font-weight:700;border:0;border-radius:3px;min-height:44px;padding:10px 20px;font-size:1rem;cursor:pointer;text-decoration:none;transition:background-color .2s ease,color .2s ease,transform .1s ease}
 .btn:hover{background:#D4AF37}
+.btn:active{transform:scale(.98)}
+.btn.added{background:#2E7D32;color:#F3EAD0}
 .btn[disabled]{background:#B9B09A;color:#4D4633;cursor:not-allowed}
 .btn-dark{background:#141414;color:#F3EAD0}
 .btn-dark:hover{background:#2A2A2A}
 .tlink{background:none;border:0;color:#7A5C0E;font-weight:700;cursor:pointer;font-size:.95rem;min-height:44px;padding:10px 4px;text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center}
-/* Hero slider */
+/* Hero slider: slides crossfade (500ms, the one long duration in the
+   system); the incoming caption fades up once its slide is active */
 .hero{position:relative;background:#0B0B0B;color:#F3EAD0;overflow:hidden}
-.slide{display:none;position:relative}
-.slide.active{display:block}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s linear .5s}
+.slide.active{position:relative;opacity:1;visibility:visible;transition:opacity .5s ease}
 .slide img{width:100%;height:340px;object-fit:cover;object-position:center 30%}
-.slide-cap{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.88) 42%);padding:56px 16px 44px}
+.slide-cap{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.88) 42%);padding:56px 16px 44px;opacity:0;transform:translateY(10px);transition:opacity .3s ease .12s,transform .3s ease .12s}
+.slide.active .slide-cap{opacity:1;transform:none}
 .slide-cap .wrap{padding:0}
 .slide-cap h1,.slide-cap h2{color:#F3EAD0;max-width:620px;margin-bottom:.3em}
 .slide-cap p{color:#EFE6CB;max-width:540px;margin-bottom:14px}
@@ -83,8 +88,8 @@ p{margin:0 0 1em}
 .hero-arrow.prev{right:64px}.hero-arrow.next{right:12px}
 .hero-dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:2px;z-index:5}
 .hero-dots button{width:44px;height:44px;background:none;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.hero-dots i{display:block;width:22px;height:5px;background:#8d8266;border-radius:2px}
-.hero-dots button[aria-current="true"] i{background:#C9A227}
+.hero-dots i{display:block;width:22px;height:5px;background:#8d8266;border-radius:2px;transition:background-color .25s ease,width .25s ease}
+.hero-dots button[aria-current="true"] i{background:#C9A227;width:34px}
 /* Sections */
 .section{padding:30px 0 8px}
 .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px}
@@ -244,8 +249,11 @@ form textarea{min-height:110px}
 /* FAQ */
 .faq-item{background:#FFF;border-radius:6px;margin-bottom:10px}
 .faq-item button{width:100%;text-align:left;background:none;border:0;min-height:44px;padding:14px 16px;font-weight:700;font-size:1rem;cursor:pointer;display:flex;justify-content:space-between;gap:10px;font-family:inherit}
-.faq-item .faq-a{padding:0 16px 14px;display:none}
-.faq-item.open .faq-a{display:block}
+.faq-item .faq-a{display:grid;grid-template-rows:0fr;padding:0 16px;transition:grid-template-rows .3s ease,padding .3s ease}
+.faq-item .faq-a>p{overflow:hidden;min-height:0;margin-bottom:0}
+.faq-item.open .faq-a{grid-template-rows:1fr;padding-bottom:30px}
+.faq-item button span{display:inline-block;transition:transform .25s ease}
+.faq-item.open button span{transform:rotate(45deg)}
 /* Footer */
 .site-foot{background:#0B0B0B;color:#F3EAD0;margin-top:36px;padding:30px 0 22px}
 .site-foot h3{color:#F3EAD0;font-size:1rem;margin-bottom:10px}
@@ -258,8 +266,8 @@ form textarea{min-height:110px}
 /* WhatsApp float: square to the token system */
 .wa-float{position:fixed;right:14px;bottom:14px;z-index:90;width:52px;height:52px;background:#1FA855;border-radius:6px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.3)}
 .wa-float svg{width:28px;height:28px}
-.to-top{position:fixed;right:14px;bottom:76px;z-index:90;min-width:44px;min-height:44px;border:0;border-radius:6px;background:#141414;color:#F3EAD0;cursor:pointer;font-weight:700;display:none}
-.to-top.show{display:block}
+.to-top{position:fixed;right:14px;bottom:76px;z-index:90;min-width:44px;min-height:44px;border:0;border-radius:6px;background:#141414;color:#F3EAD0;cursor:pointer;font-weight:700;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .25s ease,transform .25s ease,visibility 0s linear .25s}
+.to-top.show{opacity:1;visibility:visible;transform:none;transition:opacity .25s ease,transform .25s ease}
 .empty{background:#FFF;border-radius:6px;padding:26px 18px;text-align:center}
 .crumb{font-size:.9rem;color:#4D4633;padding:14px 0 0}
 .crumb a{color:#7A5C0E;display:inline-flex;align-items:center;min-height:44px;padding:2px 0}
@@ -270,7 +278,8 @@ form textarea{min-height:110px}
 .prose img{border-radius:6px;margin:14px 0}
 .split{display:grid;grid-template-columns:1fr;gap:18px;align-items:start}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:20px;background:#141414;color:#F3EAD0;padding:12px 18px;border-radius:6px;z-index:150;font-weight:700;display:none;max-width:92vw;text-align:center}
-.toast.show{display:block}
+.toast.show{display:block;animation:toastIn .25s ease}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
 /* Compact phone header (D3-UX-07): one-line wordmark, no tagline, ~64px row */
 @media (max-width:767px){
  .head-row{gap:6px;padding:8px 0}
@@ -312,6 +321,85 @@ form textarea{min-height:110px}
  .g-grid{grid-template-columns:repeat(4,1fr)}
  .foot-grid{grid-template-columns:1.4fr 1fr 1fr 1.2fr}
 }
+/* ============ Animations pass (Step 3) ============
+   Every motion explains a change or gives feedback. Transform/opacity
+   only, 300ms cap (hero crossfade 500ms), ease/ease-out curves, content
+   visible on arrival, nothing scroll-gated. The reduced-motion block at
+   the end of this file disables all of it. */
+/* Page load: main content settles in from near-visible, never blank */
+main{animation:pageIn .2s ease-out}
+@keyframes pageIn{from{opacity:.82;transform:translateY(3px)}to{opacity:1;transform:none}}
+/* Header controls and links: quiet colour fades, press feedback */
+.icon-btn{transition:background-color .2s ease,color .2s ease,transform .1s ease}
+.icon-btn:hover{background:#F1EAD6}
+.drawer .icon-btn:hover{background:#2A2A2A}
+.icon-btn:active{transform:scale(.92)}
+.tlink{transition:color .2s ease}
+.cat-strip a{transition:color .2s ease}
+.site-foot a{transition:color .2s ease}
+.hero-arrow{transition:background-color .2s ease,transform .1s ease}
+.hero-arrow:active{transform:scale(.92)}
+/* Mobile search panel and mobile filter body drop in when opened */
+.mobile-search.open{animation:dropIn .22s ease}
+.filters-body.open{animation:dropIn .22s ease}
+@keyframes dropIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+/* Wishlist heart: one pop when a jacket is saved */
+.wish-btn svg{transition:fill .2s ease}
+.wish-btn.pop svg{animation:heartPop .3s ease}
+@keyframes heartPop{0%{transform:scale(1)}40%{transform:scale(1.3)}100%{transform:scale(1)}}
+/* Cart and wishlist count badges pop once when the count grows */
+.count-badge.pop{animation:badgePop .3s ease}
+@keyframes badgePop{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+/* Product and gallery pictures: fade in as they arrive, gentle zoom on
+   desktop hover (image only, the card itself never moves) */
+.p-card .p-img img,.cat-tile img,.g-item img,.trade-row img{animation:imgIn .3s ease}
+@keyframes imgIn{from{opacity:.25}to{opacity:1}}
+@media (hover:hover) and (min-width:900px){
+ .p-card .p-img{overflow:hidden}
+ .p-card .p-img img{transition:transform .3s ease}
+ .p-card:hover .p-img img{transform:scale(1.05)}
+ .trade-row>a{overflow:hidden;border-radius:4px;display:block}
+ .trade-row img{transition:transform .3s ease}
+ .trade-row:hover img{transform:scale(1.06)}
+ .g-item{overflow:hidden}
+ .g-item img{transition:transform .3s ease}
+ .g-item:hover img{transform:scale(1.05)}
+ .cat-tile{overflow:hidden}
+ .cat-tile img{transition:transform .3s ease}
+ .cat-tile:hover img{transform:scale(1.04)}
+}
+/* Shop and gallery result sets crossfade when the view or filter changes */
+.fade-swap{animation:fadeSwap .22s ease}
+@keyframes fadeSwap{from{opacity:.3}to{opacity:1}}
+/* Choice controls: state changes crossfade instead of snapping */
+.view-toggle button{transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+.size-row button{transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+.size-row button:active,.view-toggle button:active{transform:scale(.97)}
+.pd-thumbs button{transition:box-shadow .2s ease}
+.pd-main img{transition:opacity .15s ease}
+.pd-main img.fading{opacity:.2}
+/* Forms: focus glides in (border warms, soft gold ring joins the outline) */
+form input,form select,form textarea,.fld input,.fld select,.fld textarea,.filters select,.filters input,.tr-buy select,.tr-buy input,.cart-line input,.qty-in{transition:border-color .2s ease,box-shadow .2s ease}
+form input:focus,form select:focus,form textarea:focus,.fld input:focus,.fld select:focus,.fld textarea:focus,.filters select:focus,.filters input:focus,.tr-buy select:focus,.tr-buy input:focus,.cart-line input:focus,.qty-in:focus{border-color:#7A5C0E;box-shadow:0 0 0 3px rgba(201,162,39,.25)}
+input[type=checkbox]{accent-color:#C9A227;transition:transform .1s ease}
+input[type=checkbox]:active{transform:scale(.88)}
+/* Checkout: the chosen payment option warms, the bank panel unfolds,
+   the copied note and the receipt name fade in */
+.pay-opt{transition:background-color .25s ease}
+.pay-opt.sel{background:#FBF7EA}
+.bank-box{display:grid;grid-template-rows:0fr;opacity:0;padding:0 14px;margin:0 0 0 34px;transition:grid-template-rows .3s ease,opacity .25s ease,padding .3s ease,margin .3s ease}
+.bank-box.open{grid-template-rows:1fr;opacity:1;padding:14px;margin:8px 0 4px 34px}
+.bank-in{overflow:hidden;min-height:0}
+#copyMsg.flash,.receipt-name.flash{animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.copy-btn{transition:background-color .2s ease,transform .1s ease}
+.copy-btn:active{transform:scale(.97)}
+/* Cart: a removed row fades and slides out; an edited line total and the
+   grand total flash warm once so the eye lands on the new number */
+.cart-row{transition:opacity .25s ease,transform .25s ease}
+.cart-row.removing{opacity:0;transform:translateX(10px)}
+.cart-line strong.flash,.totals .t-grand .flash{animation:lineFlash .3s ease;border-radius:3px}
+@keyframes lineFlash{0%{background:#EFE3B8}100%{background:transparent}}
 @media (prefers-reduced-motion: reduce){
  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
  html{scroll-behavior:auto}

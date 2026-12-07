@@ -23,7 +23,8 @@ function addToCart(id,size,qty){var p=prod(id);if(!p||p.stock==='Out of Stock'){
  state.cart.push({id:id,size:size,qty:qty});save();updateBadges();toast(p.name+' added to cart.');return true;}
 function inWish(id){return state.wish.indexOf(id)>=0;}
 function toggleWish(id){var i=state.wish.indexOf(id);if(i>=0)state.wish.splice(i,1);else state.wish.push(id);save();updateBadges();
- document.querySelectorAll('[data-wish="'+id+'"]').forEach(function(b){b.innerHTML=heartSVG(inWish(id));b.setAttribute('aria-label',(inWish(id)?'Remove ':'Save ')+(prod(id)?prod(id).name:'')+' '+(inWish(id)?'from':'to')+' wishlist');});}
+ document.querySelectorAll('[data-wish="'+id+'"]').forEach(function(b){b.innerHTML=heartSVG(inWish(id));b.setAttribute('aria-label',(inWish(id)?'Remove ':'Save ')+(prod(id)?prod(id).name:'')+' '+(inWish(id)?'from':'to')+' wishlist');if(inWish(id)){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');}});}
+function flashAdded(btn){if(!btn||btn.disabled||btn.classList.contains('added'))return;var old=btn.textContent;btn.classList.add('added');btn.textContent='Added ✓';setTimeout(function(){btn.classList.remove('added');btn.textContent=old;},1200);}
 function heartSVG(on){return '<svg viewBox="0 0 24 24" fill="'+(on?'#C9A227':'rgba(11,11,11,.45)')+'" stroke="#F3EAD0" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7.5-4.9-10-9.3C.4 8.6 2.3 5 5.7 5c2 0 3.4 1.1 4.3 2.4h4C15 6.1 16.4 5 18.4 5c3.4 0 5.3 3.6 3.6 6.7C19.5 16.1 12 21 12 21z" transform="scale(0.92) translate(1,0)"/></svg>';}
 function stockHTML(p){if(p.stock==='Out of Stock')return '<span class="dot out"></span>Out of stock';if(p.stock==='Low Stock')return '<span class="dot low"></span>Low stock';return '<span class="dot"></span>In stock';}
 function cardHTML(p){var out=p.stock==='Out of Stock';
@@ -98,26 +99,27 @@ function renderChrome(){
  +'</div>'
  +'<p style="margin:16px 0 0;font-size:.92rem;color:#CFC4A5">Payment options at checkout: '+esc(payNames.join(', '))+'. Delivery charges and times are confirmed on order.</p>'
  +'<div class="foot-credit"><span>Crafted by ABIZ Global Services</span><span><a href="privacy.html">Privacy</a> &nbsp; <a href="terms.html">Terms</a> &nbsp; <a href="admin.html">Admin</a></span></div></div>';
- var nl=document.getElementById('nlform');if(nl)nl.addEventListener('submit',function(ev){ev.preventDefault();var em=document.getElementById('nlemail').value.trim();if(em){state.subs.push(em);save();document.getElementById('nlmsg').textContent='Thanks, you are on the list.';nl.reset();}});
+ var nl=document.getElementById('nlform');if(nl)nl.addEventListener('submit',function(ev){ev.preventDefault();var em=document.getElementById('nlemail').value.trim();if(em){state.subs.push(em);save();document.getElementById('nlmsg').textContent='Thanks, you are on the list.';nl.reset();var nb=nl.querySelector('button[type="submit"]');if(nb){nb.disabled=true;nb.textContent='Joined ✓';setTimeout(function(){nb.disabled=false;nb.textContent='Join';},1400);}}});
  }
  var fl=document.createElement('div');
  fl.innerHTML='<a class="wa-float" href="'+waLink('Hello NJ Rework Jacket, I have a wholesale enquiry.')+'" target="_blank" rel="noopener" aria-label="Message on WhatsApp">'+ICON.wa+'</a>'
  +'<button class="to-top" id="totop" aria-label="Back to top">↑</button><div class="toast" id="toast" role="status"></div>';
  document.body.appendChild(fl);
  var tt=document.getElementById('totop');
- window.addEventListener('scroll',function(){tt.classList.toggle('show',window.scrollY>600);},{passive:true});
+ window.addEventListener('scroll',function(){tt.classList.toggle('show',window.scrollY>600);head.classList.toggle('scrolled',window.scrollY>8);},{passive:true});
  tt.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
  var burger=document.getElementById('burger'),dr=document.getElementById('drawer'),sc=document.getElementById('scrim');
  function openD(o){dr.classList.toggle('open',o);sc.classList.toggle('on',o);burger.setAttribute('aria-expanded',o?'true':'false');}
  if(burger){burger.addEventListener('click',function(){openD(true);});document.getElementById('dclose').addEventListener('click',function(){openD(false);});sc.addEventListener('click',function(){openD(false);});dr.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){openD(false);});});}
  var ms=document.getElementById('msearch');if(ms)ms.addEventListener('click',function(){document.getElementById('msearchbar').classList.toggle('open');});
  updateBadges();}
-function updateBadges(){document.querySelectorAll('[data-badge="cart"]').forEach(function(b){var n=cartCount();b.textContent=n;b.style.display=n?'flex':'none';});document.querySelectorAll('[data-badge="wish"]').forEach(function(b){var n=state.wish.length;b.textContent=n;b.style.display=n?'flex':'none';});}
+var prevCartCount=-1;
+function updateBadges(){var n=cartCount();document.querySelectorAll('[data-badge="cart"]').forEach(function(b){b.textContent=n;b.style.display=n?'flex':'none';if(prevCartCount>=0&&n>prevCartCount){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');}});prevCartCount=n;document.querySelectorAll('[data-badge="wish"]').forEach(function(b){var w=state.wish.length;b.textContent=w;b.style.display=w?'flex':'none';});}
 document.addEventListener('click',function(ev){
- var add=ev.target.closest('[data-add]');if(add){addToCart(add.getAttribute('data-add'),'M',1);return;}
- var ar=ev.target.closest('[data-addrow]');if(ar){var id=ar.getAttribute('data-addrow');var sz=document.querySelector('[data-size="'+id+'"]');var qt=document.querySelector('[data-qty="'+id+'"]');addToCart(id,sz?sz.value:'M',qt?qt.value:1);return;}
+ var add=ev.target.closest('[data-add]');if(add){if(addToCart(add.getAttribute('data-add'),'M',1))flashAdded(add);return;}
+ var ar=ev.target.closest('[data-addrow]');if(ar){var id=ar.getAttribute('data-addrow');var sz=document.querySelector('[data-size="'+id+'"]');var qt=document.querySelector('[data-qty="'+id+'"]');if(addToCart(id,sz?sz.value:'M',qt?qt.value:1))flashAdded(ar);return;}
  var w=ev.target.closest('[data-wish]');if(w){toggleWish(w.getAttribute('data-wish'));return;}
  var card=ev.target.closest('[data-card]');if(card&&!ev.target.closest('a,button,select,input')){window.location.href='product.html?id='+card.getAttribute('data-card');}
 });
-window.NJD3={state:state,save:save,S:S,products:products,prod:prod,catName:catName,fmt:fmt,esc:esc,waLink:waLink,waNum:waNum,cartCount:cartCount,cartTotal:cartTotal,toast:toast,addToCart:addToCart,cardHTML:cardHTML,rowHTML:rowHTML,gridInto:gridInto,stockHTML:stockHTML,renderChrome:renderChrome,updateBadges:updateBadges};
+window.NJD3={state:state,save:save,S:S,products:products,prod:prod,catName:catName,fmt:fmt,esc:esc,waLink:waLink,waNum:waNum,cartCount:cartCount,cartTotal:cartTotal,toast:toast,addToCart:addToCart,flashAdded:flashAdded,cardHTML:cardHTML,rowHTML:rowHTML,gridInto:gridInto,stockHTML:stockHTML,renderChrome:renderChrome,updateBadges:updateBadges};
 })();
