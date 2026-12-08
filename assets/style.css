@@ -412,7 +412,7 @@ input[type=checkbox]:active{transform:scale(.88)}
 .anim .rv.in{opacity:1;transform:none}
 /* Hero: subtle Ken Burns drift on the active slide */
 .slide.active img{animation:kenburns 6s ease-in-out infinite alternate}
-@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.07) translate(-1.2%,1%)}
+@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.07) translate(-1.2%,1%)}}
 /* Desktop category strip: gold underline grows under the hovered link */
 .cat-strip a{position:relative}
 .cat-strip a::after{content:"";position:absolute;left:12px;right:12px;bottom:7px;height:2px;background:#C9A227;transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
