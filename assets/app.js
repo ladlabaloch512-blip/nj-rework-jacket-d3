@@ -99,7 +99,7 @@ function renderChrome(){
  +'</div>'
  +'<p style="margin:16px 0 0;font-size:.92rem;color:#CFC4A5">Payment options at checkout: '+esc(payNames.join(', '))+'. Delivery charges and times are confirmed on order.</p>'
  +'<div class="foot-credit"><span>Crafted by ABIZ Global Services</span><span><a href="privacy.html">Privacy</a> &nbsp; <a href="terms.html">Terms</a> &nbsp; <a href="admin.html">Admin</a></span></div></div>';
- var nl=document.getElementById('nlform');if(nl)nl.addEventListener('submit',function(ev){ev.preventDefault();var em=document.getElementById('nlemail').value.trim();if(em){state.subs.push(em);save();document.getElementById('nlmsg').textContent='Thanks, you are on the list.';nl.reset();var nb=nl.querySelector('button[type="submit"]');if(nb){nb.disabled=true;nb.textContent='Joined ✓';setTimeout(function(){nb.disabled=false;nb.textContent='Join';},1400);}}});
+ var nl=document.getElementById('nlform');if(nl)nl.addEventListener('submit',function(ev){ev.preventDefault();var em=document.getElementById('nlemail').value.trim();if(em){state.subs.push(em);save();var nlm=document.getElementById('nlmsg');nlm.textContent='Thanks, you are on the list.';nlm.classList.remove('flash');void nlm.offsetWidth;nlm.classList.add('flash');nl.reset();var nb=nl.querySelector('button[type="submit"]');if(nb){nb.disabled=true;nb.textContent='Joined ✓';setTimeout(function(){nb.disabled=false;nb.textContent='Join';},1400);}}});
  }
  var fl=document.createElement('div');
  fl.innerHTML='<a class="wa-float" href="'+waLink('Hello NJ Rework Jacket, I have a wholesale enquiry.')+'" target="_blank" rel="noopener" aria-label="Message on WhatsApp">'+ICON.wa+'</a>'
@@ -121,5 +121,20 @@ document.addEventListener('click',function(ev){
  var w=ev.target.closest('[data-wish]');if(w){toggleWish(w.getAttribute('data-wish'));return;}
  var card=ev.target.closest('[data-card]');if(card&&!ev.target.closest('a,button,select,input')){window.location.href='product.html?id='+card.getAttribute('data-card');}
 });
+/* Round 2 entrances: progressive enhancement only. The html.anim class
+   is added here, by script, and never under reduced motion, so with JS
+   off or motion reduced every element is simply fully visible. With
+   motion, tagged blocks start at 85 percent opacity with a 10px rise
+   and settle once, the moment they enter the viewport; siblings in a
+   grid or list stagger by up to 210ms. */
+var motionOK=!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(motionOK)document.documentElement.classList.add('anim');
+function initReveal(){
+ if(!motionOK||!('IntersectionObserver' in window))return;
+ var els=document.querySelectorAll('main .section, main .band, main .panel, main .split, main .totals, main .filters, main .empty, .cat-tile, .p-card, .trade-row, .g-item, .faq-item, .cart-row, .badge-item');
+ var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.08,rootMargin:'0px 0px -4% 0px'});
+ els.forEach(function(el){var sib=Array.prototype.indexOf.call(el.parentNode?el.parentNode.children:[],el);el.style.transitionDelay=Math.min(Math.max(sib,0),6)*35+'ms';el.classList.add('rv');io.observe(el);});
+}
+document.addEventListener('DOMContentLoaded',initReveal);
 window.NJD3={state:state,save:save,S:S,products:products,prod:prod,catName:catName,fmt:fmt,esc:esc,waLink:waLink,waNum:waNum,cartCount:cartCount,cartTotal:cartTotal,toast:toast,addToCart:addToCart,flashAdded:flashAdded,cardHTML:cardHTML,rowHTML:rowHTML,gridInto:gridInto,stockHTML:stockHTML,renderChrome:renderChrome,updateBadges:updateBadges};
 })();

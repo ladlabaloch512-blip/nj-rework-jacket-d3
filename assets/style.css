@@ -400,6 +400,79 @@ input[type=checkbox]:active{transform:scale(.88)}
 .cart-row.removing{opacity:0;transform:translateX(10px)}
 .cart-line strong.flash,.totals .t-grand .flash{animation:lineFlash .3s ease;border-radius:3px}
 @keyframes lineFlash{0%{background:#EFE3B8}100%{background:transparent}}
+/* ============ Animations pass Round 2: maximum coverage ============
+   Entrances are progressive enhancement only: the html.anim class is
+   added by script, so without JS (or under reduced motion, where the
+   class is never added) every element is simply fully visible. With
+   motion, entrances start at 85 percent opacity with a 10px rise,
+   never blank. Transform/opacity only, 300ms cap, hero drift the one
+   slow exception at 6s. */
+/* Section, panel and block entrances: fade-rise once on entering view */
+.anim .rv{opacity:.85;transform:translateY(10px);transition:opacity .3s ease,transform .3s ease}
+.anim .rv.in{opacity:1;transform:none}
+/* Hero: subtle Ken Burns drift on the active slide */
+.slide.active img{animation:kenburns 6s ease-in-out infinite alternate}
+@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.07) translate(-1.2%,1%)}
+/* Desktop category strip: gold underline grows under the hovered link */
+.cat-strip a{position:relative}
+.cat-strip a::after{content:"";position:absolute;left:12px;right:12px;bottom:7px;height:2px;background:#C9A227;transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+.cat-strip a:hover::after,.cat-strip a[aria-current]::after{transform:scaleX(1)}
+/* Drawer links: the row warms and indents as the pointer moves */
+.drawer a{transition:background-color .2s ease,padding-left .2s ease}
+.drawer a:hover{background:#1D1A15;padding-left:10px}
+.drawer .d-sub a:hover{padding-left:24px}
+/* Section-head CTAs and the hero CTA grow a nudging arrow on hover */
+.sec-head .tlink::after,.slide-cap .btn::after{content:"\2192";display:inline-block;margin-left:2px;transition:transform .2s ease}
+.sec-head .tlink:hover::after,.slide-cap .btn:hover::after{transform:translateX(3px)}
+/* Hero arrows: the glyph itself leans toward its direction on hover */
+.hero-arrow span{transition:transform .2s ease}
+.hero-arrow.next:hover span{transform:translateX(2px)}
+.hero-arrow.prev:hover span{transform:translateX(-2px)}
+/* Category tiles: an arrow fades in and settles at the corner on hover */
+.cat-tile .ct-in{position:relative}
+.cat-tile .ct-in::after{content:"\2192";position:absolute;right:12px;top:10px;color:#7A5C0E;font-weight:700;opacity:0;transform:translateX(-6px);transition:opacity .25s ease,transform .25s ease}
+.cat-tile:hover .ct-in::after{opacity:1;transform:none}
+/* Catalogue surfaces warm on hover (highlight only, nothing lifts) */
+.trade-row{transition:background-color .25s ease}
+.trade-row:hover{background:#FBF7EA}
+.p-card,.cat-tile,.g-item{transition:background-color .25s ease}
+.p-card:hover,.cat-tile:hover{background:#FBF7EA}
+/* Gallery: caption warms and indents on hover, a lightbox-style veil
+   settles over the picture (desktop hover devices) */
+.g-item{position:relative}
+.g-item .g-cap{transition:background-color .25s ease,padding-left .25s ease}
+.g-item:hover .g-cap{background:#F1EAD6;padding-left:16px}
+@media (hover:hover) and (min-width:900px){
+ .g-item::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(11,11,11,.45));opacity:0;transition:opacity .3s ease;pointer-events:none}
+ .g-item:hover::after{opacity:1}
+}
+/* Tables: rows warm under the pointer (size guide, spec, cart, admin) */
+table.spec tbody tr{transition:background-color .2s ease}
+table.spec tbody tr:hover{background:#FBF7EA}
+table.spec tbody tr.flash{animation:lineFlash .3s ease}
+/* Admin table fields glide like the storefront forms */
+table.spec input,table.spec select{transition:border-color .2s ease,box-shadow .2s ease}
+table.spec input:focus,table.spec select:focus{border-color:#7A5C0E;box-shadow:0 0 0 3px rgba(201,162,39,.25)}
+/* Admin orders crossfade whenever the list re-renders */
+#aOrders.swap{animation:fadeSwap .22s ease}
+/* Steppers and quantity fields: border warms on hover before focus */
+.tr-buy select:hover,.tr-buy input:hover,.cart-line input:hover,.qty-in:hover{border-color:#8D8266}
+/* Radios join the checkbox press feedback and gold accent */
+input[type=radio]{accent-color:#C9A227;transition:transform .1s ease}
+input[type=radio]:active{transform:scale(.88)}
+/* Form and page messages fade-slide in instead of snapping */
+.fade-in{animation:fadeSlideIn .3s ease}
+@keyframes fadeSlideIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+#nlmsg.flash{animation:fadeIn .25s ease}
+/* Empty states arrive softly wherever they are rendered */
+.empty{animation:fadeSlideIn .3s ease}
+/* Checkout summary total flashes when the payment choice changes it */
+#coTotal.flash{animation:lineFlash .3s ease;border-radius:3px}
+/* Shop toolbar: the result count and the active-filter badge settle
+   with one small pop whenever their value changes */
+#resCount.pop,.filters-toggle .f-badge.pop{animation:badgePop .3s ease}
+/* Breadcrumbs and guide links glide their colour like the text links */
+.crumb a,.guide-links a{transition:color .2s ease}
 @media (prefers-reduced-motion: reduce){
  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
  html{scroll-behavior:auto}

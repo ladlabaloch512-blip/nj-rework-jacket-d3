@@ -57,8 +57,9 @@ if(page==='shop'||page==='category'){
  var ftog=$('filtersToggle'),fbody=$('filtersBody');
  if(ftog&&fbody){ftog.addEventListener('click',function(){var open=fbody.classList.toggle('open');ftog.setAttribute('aria-expanded',open?'true':'false');});}
  function swapIn(el){if(!el||reduced)return;el.classList.remove('fade-swap');void el.offsetWidth;el.classList.add('fade-swap');}
- function render(anim){var list=current();var cnt=$('resCount');if(cnt)cnt.textContent=list.length+' jackets';
-  var fc=$('fCount');if(fc){var nf=0;['fcat','fmat','fsize','fprice','fsort'].forEach(function(id){var el=$(id);if(el&&el.value)nf++;});fc.textContent=nf?nf+' active':'';fc.style.display=nf?'':'none';}
+ function pop(el){if(!el||reduced)return;el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');}
+ function render(anim){var list=current();var cnt=$('resCount');if(cnt){var ct=list.length+' jackets';if(cnt.textContent!==ct){cnt.textContent=ct;pop(cnt);}}
+  var fc=$('fCount');if(fc){var nf=0;['fcat','fmat','fsize','fprice','fsort'].forEach(function(id){var el=$(id);if(el&&el.value)nf++;});var ft=nf?nf+' active':'';if(fc.textContent!==ft)pop(fc);fc.textContent=ft;fc.style.display=nf?'':'none';}
   var rows=$('rowsList'),grid=$('gridList');
   if(view==='rows'){rows.style.display='';grid.style.display='none';rows.innerHTML=list.length?list.map(D.rowHTML).join(''):'<div class="empty"><h3>No jackets found</h3><p class="muted">No jackets match these filters. Clear a filter or browse the full catalogue.</p><a class="btn" href="shop.html">Browse All Jackets</a></div>';if(anim)swapIn(rows);}
   else{grid.style.display='';rows.style.display='none';D.gridInto(grid,list);if(anim)swapIn(grid);}}
@@ -136,8 +137,10 @@ if(page==='checkout'){
   +'</div></div></div></div>';
  if(pay.whatsappOrder.on)opts+='<div class="pay-opt"><input type="radio" name="pay" id="pay-wa" value="Order via WhatsApp"'+((pay.cod.on||pay.bank.on)?'':' checked')+'><div><label class="po-name" for="pay-wa">Order via WhatsApp</label><div class="muted">We open WhatsApp with your full order written out. The order is also recorded here.</div></div></div>';
  $('payOpts').innerHTML=opts||'<p class="muted">No payment option is switched on. Please contact us on WhatsApp.</p>';
+ var bankInit=true;
  function syncBank(){var b=$('pay-bank');var box=$('bankBox');if(box)box.classList.toggle('open',!!(b&&b.checked));
-  document.querySelectorAll('.pay-opt').forEach(function(o){var r=o.querySelector('input[name="pay"]');o.classList.toggle('sel',!!(r&&r.checked));});}
+  document.querySelectorAll('.pay-opt').forEach(function(o){var r=o.querySelector('input[name="pay"]');o.classList.toggle('sel',!!(r&&r.checked));});
+  if(!bankInit&&!reduced){var ct=$('coTotal');if(ct){ct.classList.remove('flash');void ct.offsetWidth;ct.classList.add('flash');}}bankInit=false;}
  $('payOpts').addEventListener('change',syncBank);syncBank();
  var rc0=$('receipt');if(rc0)rc0.addEventListener('change',function(){var nm=$('receiptName');if(!nm)return;nm.textContent=(rc0.files&&rc0.files[0])?('Receipt selected: '+rc0.files[0].name):'';nm.classList.remove('flash');void nm.offsetWidth;if(nm.textContent)nm.classList.add('flash');});
  var cp=$('copyAcc');if(cp)cp.addEventListener('click',function(){var num=D.S().accountNumber;function done(){var m=$('copyMsg');m.textContent='Copied.';m.classList.remove('flash');void m.offsetWidth;m.classList.add('flash');}
@@ -171,7 +174,7 @@ if(page==='contact'){
  var em=$('ctEmail');if(D.S().email){em.innerHTML='<a href="mailto:'+D.esc(D.S().email)+'">'+D.esc(D.S().email)+'</a>';}
  $('ctNum').textContent=D.S().whatsapp;
  $('ctForm').addEventListener('submit',function(e){e.preventDefault();var form=e.target;var btn=form.querySelector('button[type="submit"]');if(btn&&btn.disabled)return;if(btn){btn.disabled=true;btn.textContent='Sending…';}
-  setTimeout(function(){D.state.msgs.push({name:$('ctName').value,email:$('ctMail').value,msg:$('ctMsg').value,date:new Date().toISOString()});D.save();$('ctDone').style.display='';form.reset();if(btn){btn.disabled=false;btn.textContent='Send Message';}window.scrollTo({top:0,behavior:reduced?'auto':'smooth'});},reduced?0:350);});
+  setTimeout(function(){D.state.msgs.push({name:$('ctName').value,email:$('ctMail').value,msg:$('ctMsg').value,date:new Date().toISOString()});D.save();var dn=$('ctDone');dn.style.display='';if(!reduced)dn.classList.add('fade-in');form.reset();if(btn){btn.disabled=false;btn.textContent='Send Message';}window.scrollTo({top:0,behavior:reduced?'auto':'smooth'});},reduced?0:350);});
 }
 
 if(page==='faq'){
@@ -194,11 +197,11 @@ if(page==='admin'){
  $('aPayCod').checked=!!s.payments.cod.on;$('aPayBank').checked=!!s.payments.bank.on;$('aPayWa').checked=!!s.payments.whatsappOrder.on;
  $('aProdBody').innerHTML=D.products().map(function(p){return '<tr><td class="num">'+D.esc(p.sku)+'</td><td>'+D.esc(p.name)+'</td><td data-label="Price (PKR)"><input type="number" min="0" data-aprice="'+p.id+'" value="'+p.price+'" style="min-height:44px;width:110px;border:1px solid #B9B09A;border-radius:3px;padding:0 8px;font-size:1rem"></td>'
   +'<td data-label="Stock"><select data-astock="'+p.id+'" style="min-height:44px;border:1px solid #B9B09A;border-radius:3px;font-size:1rem"><option'+(p.stock==='In Stock'?' selected':'')+'>In Stock</option><option'+(p.stock==='Low Stock'?' selected':'')+'>Low Stock</option><option'+(p.stock==='Out of Stock'?' selected':'')+'>Out of Stock</option></select></td></tr>';}).join('');
- function renderOrders(){$('aOrders').innerHTML=D.state.orders.length?('<div class="table-scroll"><table class="spec"><thead><tr><th>Order</th><th>Customer</th><th>Method</th><th>Total</th><th>Receipt</th><th>Status</th></tr></thead><tbody>'
+ function renderOrders(){var ao=$('aOrders');if(!reduced){ao.classList.remove('swap');void ao.offsetWidth;ao.classList.add('swap');}$('aOrders').innerHTML=D.state.orders.length?('<div class="table-scroll"><table class="spec"><thead><tr><th>Order</th><th>Customer</th><th>Method</th><th>Total</th><th>Receipt</th><th>Status</th></tr></thead><tbody>'
   +D.state.orders.map(function(o,i){return '<tr><td class="num">'+o.id+'</td><td>'+D.esc(o.name)+'<br><span class="muted">'+D.esc(o.city)+'</span></td><td>'+D.esc(o.method)+'</td><td class="num">'+D.fmt(o.total)+'</td><td>'+(o.receipt?D.esc(o.receipt):'None')+'</td><td><select data-ostatus="'+i+'" style="min-height:44px;border:1px solid #B9B09A;border-radius:3px;font-size:1rem">'+['New','Confirmed','Delivered','Cancelled'].map(function(st){return '<option'+(o.status===st?' selected':'')+'>'+st+'</option>';}).join('')+'</select></td></tr>';}).join('')
   +'</tbody></table></div>'):'<p class="muted">No orders yet. Orders placed on the store appear here.</p>';}
  renderOrders();
- $('aOrders').addEventListener('change',function(e){var el=e.target.closest('[data-ostatus]');if(!el)return;D.state.orders[parseInt(el.getAttribute('data-ostatus'),10)].status=el.value;D.save();D.toast('Order status saved.');});
+ $('aOrders').addEventListener('change',function(e){var el=e.target.closest('[data-ostatus]');if(!el)return;D.state.orders[parseInt(el.getAttribute('data-ostatus'),10)].status=el.value;D.save();D.toast('Order status saved.');if(!reduced){var tr=el.closest('tr');if(tr){tr.classList.remove('flash');void tr.offsetWidth;tr.classList.add('flash');}}});
  $('aSave').addEventListener('click',function(){
   var sbtn=$('aSave');if(sbtn.disabled)return;sbtn.disabled=true;var sbtnOld=sbtn.textContent;sbtn.textContent='Saving…';
   setTimeout(function(){
