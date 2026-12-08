@@ -473,7 +473,3 @@ input[type=radio]:active{transform:scale(.88)}
 #resCount.pop,.filters-toggle .f-badge.pop{animation:badgePop .3s ease}
 /* Breadcrumbs and guide links glide their colour like the text links */
 .crumb a,.guide-links a{transition:color .2s ease}
-@media (prefers-reduced-motion: reduce){
- *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
- html{scroll-behavior:auto}
-}

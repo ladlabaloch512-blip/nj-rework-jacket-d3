@@ -127,7 +127,7 @@ document.addEventListener('click',function(ev){
    motion, tagged blocks start at 85 percent opacity with a 10px rise
    and settle once, the moment they enter the viewport; siblings in a
    grid or list stagger by up to 210ms. */
-var motionOK=!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var motionOK=true;
 if(motionOK)document.documentElement.classList.add('anim');
 function initReveal(){
  if(!motionOK||!('IntersectionObserver' in window))return;

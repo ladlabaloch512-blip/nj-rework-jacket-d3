@@ -5,7 +5,7 @@ var D=window.NJD3;D.renderChrome();
 var page=document.body.getAttribute('data-page');
 var qs=new URLSearchParams(location.search);
 function $(id){return document.getElementById(id);}
-var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var reduced=false;
 
 if(page==='home'){
  /* Slider */
